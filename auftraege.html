@@ -21,9 +21,11 @@ a{color:var(--rot)}a:hover{color:#4F1212}
 .register a:hover{background:var(--blatt)}
 .register a[aria-current=page]{background:var(--rot);color:var(--blatt);margin-right:0}
 .handkopf{display:none}
-.doppel{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;margin:-48px -56px 0}
-.seite-l{padding:28px 32px;border-right:1px solid #C9B98F;background:linear-gradient(90deg,var(--blatt) 85%,#E2D5B6);display:flex;flex-direction:column;gap:0}
-.seite-r{position:sticky;top:0;align-self:start;padding:28px 32px;background:linear-gradient(90deg,#E2D5B6,var(--blatt) 15%);display:flex;flex-direction:column;gap:12px}
+.doppel{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"l r" "l r2";grid-template-rows:auto 1fr;gap:0;margin:-48px -56px 0}
+.seite-l{grid-area:l;padding:28px 32px;border-right:1px solid #C9B98F;background:linear-gradient(90deg,var(--blatt) 85%,#E2D5B6);display:flex;flex-direction:column;gap:0}
+.seite-r{grid-area:r;padding:28px 32px;background:linear-gradient(90deg,#E2D5B6,var(--blatt) 15%);display:flex;flex-direction:column;gap:12px}
+.seite-r2{grid-area:r2;padding:6px 32px 28px;background:linear-gradient(90deg,#E2D5B6,var(--blatt) 15%);display:flex;flex-direction:column;gap:14px}
+.seite-r2 .woche h3{font-size:20px}.seite-r2 .woche .alm-klein{margin:0 0 6px}
 .tz-monat{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--tinte);padding:10px 0 4px}
 .tz-monat b{font-size:30px}.tz-monat span{font-size:16px}
 .tz{display:grid;grid-template-columns:40px 28px minmax(0,1fr) 96px;gap:10px;align-items:baseline;border-bottom:1px solid #C9B98F;padding:7px 0}
@@ -184,7 +186,7 @@ body.suchmodus .knoepfe{display:none}
  .handkopf nav{display:flex;flex-direction:column;align-items:flex-end;gap:2px;padding:8px 0;font-size:19px}
  .handkopf nav a{padding:8px 4px}.handkopf nav a[aria-current=page]{color:var(--tinte);font-weight:700;text-decoration:none}
  .kopf-titel{display:none}
- .doppel{grid-template-columns:1fr;margin:-28px -16px 0}.seite-r{position:static;order:-1;background:var(--blatt)}.seite-l{border-right:0;background:var(--blatt)}
+ .doppel{grid-template-columns:1fr;grid-template-areas:"r" "l" "r2";grid-template-rows:auto;margin:-28px -16px 0}.seite-r{background:var(--blatt)}.seite-r2{background:var(--blatt);padding:16px}.seite-l{border-right:0;background:var(--blatt)}
  .seite-l,.seite-r{padding:16px}
  .alm-titel{display:none}.alm-datum{font-size:30px}
  .tz{grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto auto 1fr;align-items:start}.tz-monat span{font-size:13px}.tz-d{grid-row:1;grid-column:1;font-size:22px}.tz-w{grid-row:2;grid-column:1;font-size:12px}
@@ -198,11 +200,11 @@ body.suchmodus .knoepfe{display:none}
  .tag{grid-template-columns:56px 1fr 48px}.lanzahlen{grid-template-columns:1fr}.hoehepunkte,.stapel-z{grid-template-columns:1fr}.vgl-z{grid-template-columns:96px 1fr 36px;font-size:16px}.matrix{font-size:16px}
  .tafel td.z{white-space:normal} .tafel,.tafel tbody,.tafel tr,.tafel td{display:block}.tafel thead{display:none}.tafel td{border:0;padding:2px 0}.tafel tr{border-bottom:1px dotted var(--linie);padding:8px 0}
 }
-body{background-color:#2E1C15;background-image:radial-gradient(ellipse at 50% 30%,transparent 40%,rgba(0,0,0,.45) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2000' height='2000'%3E%3Cfilter id='h' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0014 0.009' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix type='matrix' values='0.240 0 0 0 0.120  0.140 0 0 0 0.060  0.090 0 0 0 0.040  0 0 0 0 1' result='holz'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02 0.9' numOctaves='2' seed='17' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.70 0 0 0 0.35' result='poren'/%3E%3CfeComposite in='poren' in2='holz' operator='over'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23h%29'/%3E%3C/svg%3E");background-attachment:fixed}.blatt{box-shadow:0 2px 3px rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.55)}.register a{box-shadow:2px 3px 6px rgba(0,0,0,.35)}@media (max-width:760px){body{background-image:none}.blatt{box-shadow:none}.register a{box-shadow:none}}</style></head>
-<body><div class="buch"><main class="blatt">
+body{background-color:#2E1C15;background-image:radial-gradient(ellipse at 50% 30%,transparent 40%,rgba(0,0,0,.45) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2000' height='2000'%3E%3Cfilter id='h' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0014 0.009' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix type='matrix' values='0.240 0 0 0 0.120  0.140 0 0 0 0.060  0.090 0 0 0 0.040  0 0 0 0 1' result='holz'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02 0.9' numOctaves='2' seed='17' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.70 0 0 0 0.35' result='poren'/%3E%3CfeComposite in='poren' in2='holz' operator='over'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23h%29'/%3E%3C/svg%3E");background-attachment:fixed}.blatt{box-shadow:0 2px 3px rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.55)}.register a{box-shadow:2px 3px 6px rgba(0,0,0,.35)}@media (max-width:760px){body{background-image:none}.blatt{box-shadow:none}.register a{box-shadow:none}}@media (min-width:761px){html,body{height:100%;overflow:hidden}.buch{height:calc(100vh - 96px);margin:48px auto;align-items:stretch}.blatt{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#C9B98F transparent}.blatt>*{flex-shrink:0}.blatt:focus{outline:none}.register{align-self:flex-start}}@media (min-width:1500px){.buch{max-width:1760px}}</style></head>
+<body><div class="buch"><main class="blatt" tabindex="-1">
 <div class="handkopf"><a class="fraktur" href="index.html">Almanach des Nachbaus</a><details><summary>Register</summary><nav><a href="index.html">Übersicht</a><a href="lan.html">LAN-Wochenende</a><a href="bilder.html">Bilder</a><a href="auftraege.html" aria-current="page">Aufträge</a><a href="entscheidungen.html">Entscheidungen</a><a href="baustellen.html">Baustellen</a><a href="verlauf.html">Verlauf</a><a href="einstieg.html">Was läuft &amp; Begriffe</a><a href="aufbau.html">Aufbau</a><a href="wissen.html">Wissen</a></nav></details></div>
 <header class="kopf"><h1 class="fraktur kopf-titel"><a href="index.html">Almanach des Nachbaus</a></h1>
-<span class="mono" style="font-size:14px">aktualisiert am: 11.12.2026, 05:16 Uhr</span>
+<span class="mono" style="font-size:14px">aktualisiert am: 11.12.2026, 10:49 Uhr</span>
 <div class="suche"><input type="search" id="suche" placeholder="Auf allen Seiten suchen …" aria-label="Auf allen Seiten suchen"><span id="treffer" class="mono" style="font-size:15px"></span></div>
 <div id="fremd" class="fremd" hidden></div>
 </header>
@@ -514,6 +516,12 @@ body{background-color:#2E1C15;background-image:radial-gradient(ellipse at 50% 30
 <div class="rechts"><span class="siegel" style="color:var(--blau);border-color:var(--blau)">erfüllt</span><span class="mono" style="font-size:13px">im Spiel</span></div></div></div>
 <div class="schritte"><div><b>1 · Finden</b>In Steam das Spiel rechtsklicken → <i>Verwalten</i> → <i>Lokale Dateien durchsuchen</i>. Dort liegen die Stände in <span class="mono">resources&#92;gamedata&#92;Saves</span>, Netzwerkpartien in <span class="mono">resources&#92;gamedata&#92;network</span>.</div><div><b>2 · Schicken</b>Die ganzen Dateien, je Stand eine <span class="mono">.SAV</span>, bei Netzwerkpartien auch die <span class="mono">.SRV</span>. Fotos unverändert.</div><div><b>3 · Nichts ändern</b>Nicht umbenennen, nichts zuschneiden. Dateiname und Rand werden mitgelesen.</div></div></section>
 </main><nav class="register"><a href="index.html">Übersicht</a><a href="lan.html">LAN-Wochenende</a><a href="bilder.html">Bilder</a><a href="auftraege.html" aria-current="page">Aufträge</a><a href="entscheidungen.html">Entscheidungen</a><a href="baustellen.html">Baustellen</a><a href="verlauf.html">Verlauf</a><a href="einstieg.html">Was läuft &amp; Begriffe</a><a href="aufbau.html">Aufbau</a><a href="wissen.html">Wissen</a></nav></div><script src="suche.js"></script><script>
+// Gescrollt wird am PC im Blatt, nicht in der Seite: Damit Pfeiltasten und Bild-ab gleich wirken,
+// bekommt das Blatt beim Laden den Fokus, ohne sich dabei zu verschieben.
+(function(){
+  var m=document.querySelector('main.blatt');
+  if(m&&window.matchMedia('(min-width:761px)').matches) m.focus({preventScroll:true});
+})();
 (function(){
   var f=document.getElementById('suche'); if(!f) return;
   var hier=location.pathname.split('/').pop()||'index.html';
