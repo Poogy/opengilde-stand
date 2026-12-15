@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vom Würfeln · Almanach des Nachbaus</title>
+<meta name="description" content="Projektstand von OpenGilde: was gemessen ist, was noch zu tun ist, und was Mitspieler am Original erspielen können.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Courier+Prime:wght@400;700&family=UnifrakturMaguntia&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<style>
+:root{--grund:#3B2A1E;--blatt:#F4ECD8;--tinte:#2A1F16;--rot:#7A1F1F;--blau:#234A6B;--ocker:#8A5A12;--gelb:#C9A24A;--linie:#A8977A;--leise:#5A4A38;--kasten:#EADFC4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--grund);color:var(--tinte);font-family:'IM Fell English','Cormorant Garamond',Georgia,serif}
+.fraktur{font-family:'UnifrakturMaguntia','IM Fell English',serif;font-weight:400}
+.sc{font-family:'IM Fell English SC','IM Fell English',serif}
+a{color:var(--rot)}a:hover{color:#4F1212}
+.mono{font-family:'Courier Prime',monospace}
+/* Der Almanach (Entwurf 18, Nutzer 10.12.2026): das Blatt auf dunklem Holz, rechts daran das Daumenregister */
+.buch{max-width:1320px;margin:48px auto;padding:0 0 0 24px;display:flex;align-items:flex-start}
+.blatt{flex:1;min-width:0;background:var(--blatt);padding:48px 56px 72px;display:flex;flex-direction:column;gap:56px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.register{flex:none;width:136px;display:flex;flex-direction:column;gap:4px;padding-top:40px;position:sticky;top:0;font-size:16px}
+.register a{background:#C9B98F;color:var(--tinte);padding:9px 10px;border-radius:0 8px 8px 0;margin-right:10px;text-decoration:none;line-height:1.15}
+.register a:nth-child(even){background:#D9CFBC}
+.register a:hover{background:var(--blatt)}
+.register a[aria-current=page]{background:var(--rot);color:var(--blatt);margin-right:0}
+.handkopf{display:none}
+.doppel{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"l r" "l r2";grid-template-rows:auto 1fr;gap:0;margin:-48px -56px 0}
+.seite-l{grid-area:l;padding:28px 32px;border-right:1px solid #C9B98F;background:linear-gradient(90deg,var(--blatt) 85%,#E2D5B6);display:flex;flex-direction:column;gap:0}
+.seite-r{grid-area:r;padding:28px 32px;background:linear-gradient(90deg,#E2D5B6,var(--blatt) 15%);display:flex;flex-direction:column;gap:12px}
+.seite-r2{grid-area:r2;padding:6px 32px 28px;background:linear-gradient(90deg,#E2D5B6,var(--blatt) 15%);display:flex;flex-direction:column;gap:14px}
+.seite-r2 .woche h3{font-size:20px}.seite-r2 .woche .alm-klein{margin:0 0 6px}
+.tz-monat{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--tinte);padding:10px 0 4px}
+.tz-monat b{font-size:30px}.tz-monat span{font-size:16px}
+.tz{display:grid;grid-template-columns:40px 28px minmax(0,1fr) 96px;gap:10px;align-items:baseline;border-bottom:1px solid #C9B98F;padding:7px 0}
+.tz-d{font-size:25px;font-weight:400;line-height:1}.tz.sonntag .tz-d{color:var(--rot)}
+.tz-w{font-size:15px}
+.tz-m{font-size:13px;color:var(--blau);text-align:right}
+.tz .eintrag{display:block;border:0;padding:0 0 5px;font-size:17px;line-height:1.3}
+.tz .eintrag .x{font-size:17px}
+.tz .eintrag .k{display:inline;font-size:12px;text-align:left;padding:0;white-space:nowrap}.tz .eintrag .k.auf{color:var(--blau)}
+.alm-titel{font-size:40px;line-height:1;text-align:center}
+.alm-unter{text-align:center;font-size:16px;font-style:italic;border-bottom:1px solid var(--tinte);padding-bottom:6px}
+.alm-satz{font-size:18px}
+.alm-datum{font-size:38px;line-height:1.05;font-weight:400;color:var(--rot)}
+.alm-balken{display:flex;flex-direction:column;gap:7px;margin-top:6px}
+.alm-bk{font-family:'IM Fell English SC',serif;font-size:19px;border-bottom:1px solid var(--tinte)}.alm-bk span{font-size:13px}
+.alm-bt{display:flex;justify-content:space-between;gap:12px;font-size:16px}.alm-bt .mono{font-size:14px;white-space:nowrap}
+.alm-bar{height:10px;border:1px solid var(--tinte);background:var(--blatt)}.alm-bar span{display:block;height:100%}
+.alm-klein{margin:8px 0 0;font-size:15px;color:var(--leise)}
+h1{margin:0;font-size:60px;line-height:1;font-weight:400}h2{margin:0;font-size:34px;font-family:'IM Fell English SC','IM Fell English',serif;font-weight:400}h3{margin:0;font-size:24px}
+.kopf{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 24px;border-bottom:2px solid var(--rot);padding-bottom:12px}
+.kopf .fremd{flex-basis:100%}
+.kopf-titel{font-size:46px}.kopf-titel a{color:var(--tinte);text-decoration:none}
+.lead{margin:0;font-size:21px;font-style:italic;max-width:860px}
+section{display:flex;flex-direction:column;gap:16px}
+.bilanz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--tinte)}
+.bilanz>div{padding:20px 24px;display:flex;flex-direction:column;gap:6px}
+.bilanz>div+div{border-left:1px solid var(--tinte)}
+.bilanz.zwei{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+.spalte{font-size:26px;font-weight:700;border-bottom:1px solid var(--tinte);padding-bottom:6px}
+.posten{display:flex;justify-content:space-between;gap:12px;font-size:20px;border-bottom:1px dotted var(--linie)}.posten .mono{white-space:nowrap}
+.summe{display:flex;justify-content:space-between;font-size:22px;font-weight:700;border-top:3px double var(--tinte);margin-top:auto;padding-top:6px}
+.hinweis{border:1px solid var(--blau);padding:14px 20px;font-size:19px}
+.lan{border:3px double var(--rot);padding:24px 28px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.lanzahlen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--tinte)}
+.lanzahlen>div{padding:16px 20px;border-bottom:1px dotted var(--linie)}
+.lanzahlen b{display:block;font-family:'Courier Prime',monospace;font-size:40px;line-height:1.1;color:var(--rot)}
+.lanzahlen span{font-size:18px}
+.lan-gruppe{margin-top:18px;border-bottom:1px solid var(--tinte);padding-bottom:4px}
+.lan-kopf{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px}
+.lan-klar{font-size:21px;margin:0;border-left:4px solid var(--rot);padding:4px 0 4px 16px}
+.lan-klar b{font-family:'Courier Prime',monospace;color:var(--rot)}
+.hoehepunkte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.hoehepunkt{border:1px solid var(--tinte);padding:14px 18px;background:var(--kasten)}
+.hoehepunkt h3{margin:0 0 6px;font-size:22px}.hoehepunkt p{margin:0;font-size:18px}
+.legende{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:16px}
+.legende i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;border:1px solid var(--tinte)}
+.stapelgruppe{display:flex;flex-direction:column;gap:10px}
+.stapel-z{display:grid;grid-template-columns:minmax(0,280px) 1fr;gap:12px;align-items:center}
+.stapel-t{font-size:17px}
+.stapel{display:flex;height:26px;border:1px solid var(--tinte);background:var(--blatt);overflow:hidden}
+.stapel>span{display:flex;align-items:center;justify-content:center;color:var(--blatt);font-family:'Courier Prime',monospace;font-size:14px;overflow:hidden}
+.lan-svg{width:100%;height:auto;font-family:'Courier Prime',monospace;font-size:14px;fill:var(--tinte)}
+.matrix{border-collapse:collapse;width:100%;font-size:18px}
+.matrix th,.matrix td{border-bottom:1px dotted var(--linie);padding:6px 10px;text-align:left}
+.mz{display:block;height:10px;background:var(--rot);opacity:.75;margin-bottom:2px}
+.vergleich{display:flex;flex-direction:column}
+.vgl-z{display:grid;grid-template-columns:minmax(0,230px) 1fr 48px;gap:12px;align-items:center;background:none;border:0;border-bottom:1px dotted var(--linie);padding:7px 4px;font:inherit;font-size:18px;text-align:left;cursor:pointer;color:var(--tinte)}
+.vgl-z:hover{background:var(--kasten)}
+.vgl-z[aria-pressed=true]{background:var(--kasten);box-shadow:inset 3px 0 0 var(--rot)}
+.vgl-b{display:block}.vgl-b .stapel{height:20px}
+.vgl-zahl{text-align:right}
+.folge{font-size:16px;color:var(--leise);font-style:italic}
+.kacheln{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.kachel{border-bottom:1px dotted var(--linie);padding:10px 0}.kachel b{font-size:21px;display:block}.kachel span{font-size:18px}
+.tafel{width:100%;border-collapse:collapse;font-size:19px}
+.tafel th{text-align:left;border-bottom:2px solid var(--tinte);padding:6px 10px 6px 0;font-size:18px}
+.tafel td{border-bottom:1px dotted var(--linie);padding:10px 10px 10px 0;vertical-align:top}
+.tafel td.z{font-family:'Courier Prime',monospace;font-size:16px;white-space:nowrap}
+.tafel tr.gesamt td{border-top:3px double var(--tinte);border-bottom:0;font-weight:700}
+.tag{display:grid;grid-template-columns:70px 1fr 64px;gap:14px;align-items:center;font-size:14px}
+.balken{height:9px;border-bottom:1px dotted var(--linie);display:flex}.balken span{display:block;height:9px}
+.vl-diag{width:100%;height:auto;display:block;margin-top:6px}
+.vl-diag .vl-gl{stroke:var(--linie);stroke-width:1;stroke-dasharray:2 3}.vl-diag .vl-ml{stroke:var(--linie);stroke-width:1}.vl-diag .vl-null{stroke:var(--tinte);stroke-width:1}
+.vl-diag .vl-heute{stroke:var(--tinte);stroke-width:1;stroke-dasharray:2 2}
+.vl-ax{font-family:'Courier Prime',monospace;font-size:13px;fill:var(--leise)}
+.vl-lab{font-family:'Courier Prime',monospace;font-size:14px;fill:var(--tinte)}.vl-fett{font-weight:700}
+.vl-note{font-family:'Courier Prime',monospace;font-size:12.5px;font-style:italic;fill:var(--tinte)}
+.vl-schw{fill:transparent}.vl-schw:hover{fill:rgba(42,31,22,.07)}
+.vl-fuss{border-top:1px dotted var(--linie);margin-top:6px;padding-top:6px}.vl-fuss p{margin:4px 0;font-size:17px;display:flex;gap:10px;align-items:baseline}
+.vl-fn{flex:none;display:inline-block;min-width:22px;height:22px;border:1.5px solid var(--tinte);border-radius:50%;text-align:center;font:700 14px/20px 'Courier Prime',monospace}
+.vl-kopf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--tinte)}
+.vl-kopf>div{padding:14px 18px;border-right:1px dotted var(--linie);border-bottom:1px dotted var(--linie);display:grid;grid-template-columns:1fr auto;align-items:end;gap:2px 10px}
+.vl-kt{grid-column:1/3;font-size:18px}.vl-kopf b{font:700 34px 'Courier Prime',monospace}.vl-ku{font-size:16px;color:var(--leise);grid-column:1}.vl-kopf svg{grid-row:2/4;grid-column:2;max-width:100%}
+.vl-satz{display:grid;grid-template-columns:70px 420px 1fr 50px;gap:14px;align-items:center;border-bottom:1px dotted var(--linie);padding:5px 0;font-size:18px}
+.vl-streifen{display:flex;height:12px;gap:2px}.vl-streifen i{display:block}
+.vl-klein{font-size:16px;color:var(--leise);margin:6px 0 0}
+.knoepfe{display:flex;gap:8px;flex-wrap:wrap}
+.knoepfe button{min-height:44px;padding:6px 18px;cursor:pointer;border:1px solid var(--tinte);font:inherit;font-size:18px;background:transparent;color:var(--tinte)}
+.knoepfe button[aria-pressed=true]{background:var(--tinte);color:var(--blatt)}
+/* Ausblenden statt Filtern (Nutzer, 18.10.2026): wirkt neben jedem Filterknopf, darum eine Klasse an der
+   Liste und kein weiterer Knopf in der Filtergruppe, die immer nur einen gedrueckt haelt */
+body:not(.suchmodus) #auftragsliste.ohne-optik .auftrag[data-art~="optisch"]{display:none}
+.auftrag{display:grid;grid-template-columns:70px 1fr 170px;gap:20px;padding:16px 0;border-bottom:1px solid var(--linie)}
+.auftrag .t{font-size:23px;font-weight:700}.auftrag .w{font-size:19px}
+.rechts{display:flex;flex-direction:column;gap:8px;align-items:flex-end;text-align:right}
+.siegel{font-family:'Courier Prime',monospace;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.1em;padding:4px 10px;border:2px solid}
+.schritte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;background:var(--kasten);padding:22px 26px;font-size:18px}
+.schritte b{display:block;font-size:22px}
+.eintrag{display:grid;grid-template-columns:1fr 110px;gap:16px;border-bottom:1px dotted var(--linie);padding:12px 0}
+.eintrag .t{font-size:22px;font-weight:700}.eintrag .x{font-size:19px}
+.eintrag .k{font-family:'Courier Prime',monospace;font-size:13px;color:var(--leise);text-align:right;padding-top:6px}
+.gruppe{display:flex;flex-direction:column;gap:0;margin-top:8px}
+.gruppe h3{border-bottom:1px solid var(--tinte);padding-bottom:4px}
+.fort{display:flex;flex-direction:column;gap:14px;border:1px solid var(--tinte);padding:20px 24px}
+.fort-z{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) auto;gap:16px;align-items:center;font-size:19px}
+.fort-b{height:16px;border:1px solid var(--tinte);background:var(--kasten)}.fort-b span{display:block;height:100%}
+.fenster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 32px;font-size:19px}
+.fenster div{border-bottom:1px dotted var(--linie);padding:4px 0}
+[hidden]{display:none!important}
+.fremd{border:1px solid var(--tinte);background:var(--kasten);padding:10px 16px;display:flex;flex-direction:column;gap:4px;font-size:17px;max-height:60vh;overflow:auto}
+.fremd a{display:block;padding:6px 0;border-bottom:1px dotted var(--linie)}.fremd-seite{font-family:'Courier Prime',monospace;font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin-top:8px}.fremd a .fremd-seite{margin:0 6px 0 0}
+.inhalt{display:flex;flex-direction:column;gap:56px}
+.fremd mark,.blatt mark{background:transparent;color:var(--rot);font-weight:700}
+.wegweisergitter{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.wegweiser{display:flex;flex-direction:column;gap:4px;border:1px solid var(--tinte);padding:14px 18px;text-decoration:none;color:var(--tinte)}
+.wegweiser b{font-size:22px;color:var(--rot)}.wegweiser span{font-size:18px}.wegweiser:hover{background:var(--kasten)}
+[id^=i]:target{background:var(--kasten)}
+.begriff{color:inherit;text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
+.suche{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.suche input{font:inherit;font-size:19px;padding:8px 12px;border:1px solid var(--tinte);background:var(--blatt);color:var(--tinte);width:min(420px,100%)}
+.begriffe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 32px;font-size:18px}
+.begriffe>div{border-bottom:1px dotted var(--linie);padding:6px 0}.begriffe>div:target{background:var(--kasten)}
+body.suchmodus [data-art][hidden]:not(.such-aus){display:grid!important}
+body.suchmodus .knoepfe{display:none}
+.such-aus{display:none!important}
+.w-artikel{max-width:820px;gap:18px}
+.w-zurueck{margin:0;font-size:17px;font-family:'Courier Prime',monospace;text-transform:uppercase;letter-spacing:.06em}
+.w-titel{font-size:46px;line-height:1.05;border-bottom:2px solid var(--rot);padding-bottom:10px}
+.w-inhalt{display:flex;flex-direction:column;gap:2px;font-size:18px;border-left:3px solid var(--linie);padding:4px 0 4px 16px}
+.abschnitt{display:flex;flex-direction:column;gap:10px;font-size:20px;line-height:1.45;padding-top:12px}
+.abschnitt p,.w-artikel>p{margin:0}.abschnitt ul{margin:0;padding-left:24px}
+.abschnitt h3{font-size:28px;color:var(--rot)}
+.w-num{color:var(--gelb);font-family:'Courier Prime',monospace;font-size:18px;margin-right:12px;letter-spacing:.04em}
+.w-bild{margin:6px 0;display:flex;flex-direction:column;gap:6px}.w-bild img{display:block;width:100%;height:auto;border:1px solid var(--tinte);background:var(--grund)}.w-bild figcaption{font-style:italic;font-size:16px;color:var(--leise)}
+.w-kasten{background:var(--kasten);border-left:5px solid var(--ocker);padding:12px 18px;font-size:19px}
+.w-merk{text-align:center;font-style:italic;font-size:22px;border-top:1px solid var(--linie);border-bottom:1px solid var(--linie);padding:10px 24px;color:var(--rot)}
+.w-tafel{width:100%;border-collapse:collapse;font-size:18px}
+.w-tafel th{text-align:left;border-bottom:2px solid var(--tinte);padding:4px 10px 4px 0}
+.w-tafel td{border-bottom:1px dotted var(--linie);padding:6px 10px 6px 0;vertical-align:top}
+.w-tafel .z{text-align:right;font-family:'Courier Prime',monospace;font-size:16px;white-space:nowrap}
+.abschnitt:target{background:var(--kasten)}
+.bildgitter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px;margin-top:14px}
+.bild{display:flex;flex-direction:column;gap:6px}
+.bild img{display:block;width:100%;height:auto;border:1px solid var(--tinte);background:var(--grund)}
+.bild b{font-size:22px}.bild span{font-size:18px}
+.bild-seit{font-size:17px!important;font-style:italic;color:var(--rot)}
+.bild-datum{font-size:13px!important;color:var(--leise)}
+.bild:target{background:var(--kasten)}
+@media (max-width:760px){
+ .bildgitter{grid-template-columns:1fr}
+ .w-titel{font-size:34px}.abschnitt{font-size:19px}.w-tafel{display:block;overflow-x:auto}
+ .begriffe{grid-template-columns:1fr}
+ .buch{margin:0;padding:0;display:block}.register{display:none}
+ .blatt{margin:0;padding:0 16px 48px;gap:40px;box-shadow:none}.inhalt{gap:40px}h1{font-size:40px}
+ .handkopf{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 -16px;padding:14px 16px 8px;border-bottom:1px solid var(--tinte)}
+ .handkopf{flex-wrap:nowrap;align-items:flex-start}.handkopf>a{font-size:22px;white-space:nowrap;padding-top:8px;color:var(--tinte);text-decoration:none}
+ .handkopf summary{list-style:none;cursor:pointer;min-height:44px;padding:10px 14px;border:1px solid var(--rot);color:var(--rot);font-size:17px}
+ .handkopf summary::-webkit-details-marker{display:none}
+ .handkopf details{text-align:right}
+ .handkopf nav{display:flex;flex-direction:column;align-items:flex-end;gap:2px;padding:8px 0;font-size:19px}
+ .handkopf nav a{padding:8px 4px}.handkopf nav a[aria-current=page]{color:var(--tinte);font-weight:700;text-decoration:none}
+ .kopf-titel{display:none}
+ .doppel{grid-template-columns:1fr;grid-template-areas:"r" "l" "r2";grid-template-rows:auto;margin:-28px -16px 0}.seite-r{background:var(--blatt)}.seite-r2{background:var(--blatt);padding:16px}.seite-l{border-right:0;background:var(--blatt)}
+ .seite-l,.seite-r{padding:16px}
+ .alm-titel{display:none}.alm-datum{font-size:30px}
+ .tz{grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto auto 1fr;align-items:start}.tz-monat span{font-size:13px}.tz-d{grid-row:1;grid-column:1;font-size:22px}.tz-w{grid-row:2;grid-column:1;font-size:12px}
+ .tz-x{grid-row:1/4;grid-column:2}.tz-m{display:none}
+ .tz .eintrag,.tz .eintrag .x{font-size:16px}
+ .bilanz,.bilanz.zwei,.schritte,.kacheln,.fenster,.lan{grid-template-columns:1fr}.bilanz>div+div{border-left:0;border-top:1px solid var(--tinte)}
+ .auftrag{grid-template-columns:1fr}.rechts{align-items:flex-start;text-align:left}
+ .eintrag{grid-template-columns:1fr}.eintrag .k{text-align:left;padding-top:0}
+ .fort-z{grid-template-columns:1fr auto}.fort-b{grid-column:1/-1;grid-row:2}
+ .vl-kopf{grid-template-columns:1fr}.vl-satz{grid-template-columns:56px 1fr 40px}.vl-satz>span:nth-child(3){grid-column:1/-1}
+ .tag{grid-template-columns:56px 1fr 48px}.lanzahlen{grid-template-columns:1fr}.hoehepunkte,.stapel-z{grid-template-columns:1fr}.vgl-z{grid-template-columns:96px 1fr 36px;font-size:16px}.matrix{font-size:16px}
+ .tafel td.z{white-space:normal} .tafel,.tafel tbody,.tafel tr,.tafel td{display:block}.tafel thead{display:none}.tafel td{border:0;padding:2px 0}.tafel tr{border-bottom:1px dotted var(--linie);padding:8px 0}
+}
+body{background-color:#2E1C15;background-image:radial-gradient(ellipse at 50% 30%,transparent 40%,rgba(0,0,0,.45) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2000' height='2000'%3E%3Cfilter id='h' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0014 0.009' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85 0.75 0.6 0.15 0.85'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix type='matrix' values='0.240 0 0 0 0.120  0.140 0 0 0 0.060  0.090 0 0 0 0.040  0 0 0 0 1' result='holz'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02 0.9' numOctaves='2' seed='17' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.70 0 0 0 0.35' result='poren'/%3E%3CfeComposite in='poren' in2='holz' operator='over'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23h%29'/%3E%3C/svg%3E");background-attachment:fixed}.blatt{box-shadow:0 2px 3px rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.55)}.register a{box-shadow:2px 3px 6px rgba(0,0,0,.35)}@media (max-width:760px){body{background-image:none}.blatt{box-shadow:none}.register a{box-shadow:none}}@media (min-width:761px){html,body{height:100%;overflow:hidden}.buch{height:calc(100vh - 96px);margin:48px auto;align-items:stretch}.blatt{padding:0;gap:0;overflow:hidden}.blatt>.kopf{flex:none;padding:24px 56px 12px;background:var(--blatt);position:relative;z-index:1;box-shadow:0 6px 8px -6px rgba(42,31,22,.35)}.inhalt{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:48px 56px 72px;scrollbar-width:thin;scrollbar-color:#C9B98F transparent}.inhalt>*{flex-shrink:0}.inhalt:focus{outline:none}.register{align-self:flex-start}}@media (min-width:1500px){.buch{max-width:1760px}}.w-wtafel{background:var(--kasten);border:1px solid var(--tinte);padding:14px 18px;display:flex;flex-direction:column;gap:12px}.wt-regler{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 18px;font-size:16px}.wt-regler label{display:flex;flex-direction:column}.wt-regler input{width:100%}.wt-regler output{font-family:'Courier Prime',monospace;font-size:14px}.wt-knoepfe{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:17px}.wt-knoepfe button,.wt-knoepfe select{font:inherit;background:var(--blatt);border:1px solid var(--tinte);padding:4px 12px;cursor:pointer}.wt-rahmen{overflow-x:auto}.wt-neu td{background:#F2D6C9;color:var(--rot)}.wt-anders{color:var(--rot);font-weight:700}.wt-anders span{font-weight:400}.wt-fuss{margin:0;font-size:15px;color:var(--leise)}.mm{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 210px minmax(0,1fr);gap:0 56px;align-items:start}.mm-linien{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}.mm-linien path{fill:none;stroke:var(--linie);stroke-width:3}.mm-seite{display:flex;flex-direction:column;gap:18px;position:relative;z-index:1}.mm-mitte{align-self:center;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;background:var(--kasten);border:3px solid var(--rot);border-radius:60px;padding:22px 14px}.mm-ast{background:var(--blatt);border:2px solid var(--tinte);border-radius:10px;padding:6px 14px 10px}.mm-ast>summary{cursor:pointer;list-style:none;display:flex;justify-content:flex-start;align-items:baseline;gap:6px 12px;border-bottom:1px solid var(--linie);padding-bottom:2px}.mm-ast>summary::-webkit-details-marker{display:none}.mm-titel{font-family:'UnifrakturMaguntia',serif;font-size:26px}.mm-zahl{font-size:11px;color:var(--leise);font-weight:400}.mm-ast>summary>.mm-zahl{margin-left:auto;white-space:nowrap}.mm .mm-ordner{border-bottom:1px dotted var(--linie);padding:6px 0}.mm .mm-ordner b{font-size:17px}.mm .mm-ordner span{font-size:14px}.mm .mm-ordner .mm-zahl,.mm .mm-ordner .mm-ort{font-size:11px}.mm-reihe{font-size:14px;line-height:1.4;margin-left:12px}.mm-ort{font-weight:700}@media (max-width:1099px){.mm{grid-template-columns:1fr;gap:12px}.mm-mitte{order:-1;border-radius:14px}.mm-linien{display:none}.mm-ast:not([open])>summary{border-bottom:0}.mm-ast>summary::before{content:'▸ ';color:var(--rot)}.mm-ast[open]>summary::before{content:'▾ '}.mm-titel{font-size:22px}}</style></head>
+<body><div class="buch"><main class="blatt">
+<div class="handkopf"><a class="fraktur" href="index.html">Almanach des Nachbaus</a><details><summary>Register</summary><nav><a href="index.html">Übersicht</a><a href="lan.html">LAN-Wochenende</a><a href="bilder.html">Bilder</a><a href="auftraege.html">Aufträge</a><a href="entscheidungen.html">Entscheidungen</a><a href="baustellen.html">Baustellen</a><a href="verlauf.html">Verlauf</a><a href="einstieg.html">Was läuft &amp; Begriffe</a><a href="aufbau.html">Aufbau</a><a href="wissen.html" aria-current="page">Wissen</a></nav></details></div>
+<header class="kopf"><h1 class="fraktur kopf-titel"><a href="index.html">Almanach des Nachbaus</a></h1>
+<span class="mono" style="font-size:14px">aktualisiert am: 15.12.2026, 15:37 Uhr</span>
+<div class="suche"><input type="search" id="suche" placeholder="Auf allen Seiten suchen …" aria-label="Auf allen Seiten suchen"><span id="treffer" class="mono" style="font-size:15px"></span></div>
+<div id="fremd" class="fremd" hidden></div>
+</header>
+<div class="inhalt" tabindex="-1">
+<section class="w-artikel"><p class="w-zurueck"><a href="wissen.html">← alle Artikel</a> · Wie das Spiel rechnet</p><h2 class="w-titel">Vom Würfeln</h2><p class="lead">Warum ein Spiel, das würfelt, in Wahrheit rechnet, was beim Würfeln herauskommen kann, und warum ein einziger Wurf mehr alles danach verändert</p><p>Ob ein Schuss trifft, ob ein Einbruch gelingt, ob die Pest kommt: Im Spiel entscheidet das der Würfel. Gesehen hat ihn noch niemand, denn er steckt im Programm. Hier steht, wie er gemeint ist, was er tatsächlich ausspucken kann, und warum beim Nachbau so oft von der „Würfelfolge“ die Rede ist.</p><nav class="w-inhalt"><a href="#a1">I · Ein Würfel, der rechnet</a><a href="#a2">II · Drei Würfel im Original</a><a href="#a3">III · Was tatsächlich herauskommen kann</a><a href="#a4">IV · Die Würfelfolge</a><a href="#a5">V · Zum Ausprobieren</a><a href="#a6">VI · Der Würfel im Neubau</a></nav><div class="abschnitt" id="i1249"><h3 id="a1"><span class="w-num">I</span> Ein Würfel, der rechnet</h3><p>Ein Rechner kann nicht würfeln. Er hat eine <b>Rechenvorschrift</b>, die aus der letzten Zahl die nächste macht. Die Zahlen sehen zufällig aus, sind es aber nicht: Wer weiß, wo der Würfel steht, kennt jede Zahl, die danach kommt.</p><p>Im Original liefert der Würfel eine ganze Zahl <b>von 0 bis 32.767</b>. Daraus macht das Spiel zwei Arten von Wurf:</p><ul><li><b>Eine Aussicht.</b> Das Spiel teilt die Zahl durch 32.767 und bekommt eine Zahl von 0 bis 1. Liegt sie unter der Aussicht, gelingt die Sache. Eine Aussicht von 0,3 gelingt also in drei von zehn Fällen.</li><li><b>Eine Auswahl.</b> Das Spiel nimmt den Rest beim Teilen. Ein Wurf „aus 16“ gibt eine Zahl von 0 bis 15, und jede steht für eine Möglichkeit.</li></ul><div class="w-kasten"><p><b>Ganz gleichmäßig ist die Auswahl nicht.</b> Geht die Zahl der Möglichkeiten nicht glatt in 32.768 auf, kommen die kleinen Ergebnisse einmal öfter vor als die großen. Der Unterschied liegt bei Bruchteilen eines Prozents, beim Spielen merkt man ihn nie.</p></div></div><div class="abschnitt" id="i1250"><h3 id="a2"><span class="w-num">II</span> Drei Würfel im Original</h3><p>Das Original hat nicht einen Würfel, sondern drei, jeden mit seiner eigenen Reihe von Zahlen:</p><table class="w-tafel"><thead><tr><th>Würfel</th><th>wofür</th><th>gelesen</th></tr></thead><tbody><tr><td>der Würfel des Spiels</td><td>fast alles: Einbruch, Entführung, Katastrophen, die Taktik im Kampf</td><td>ja</td></tr><tr><td>der Würfel der Filme</td><td>was in den Filmszenen fällt, etwa das Duell, dazu ein Teil des Kampfes</td><td>ja</td></tr><tr><td>der Würfel der Zufälle</td><td>die kleinen Zufälle, die nur dem Spieler zustoßen, etwa eine Krankheit</td><td>ja</td></tr></tbody></table><p>Der Würfel der Filme und der Würfel der Zufälle rechnen nach derselben alten Vorschrift, die in jedem Lehrbuch der Sprache C steht, jeder aber mit seiner eigenen Zahl. Der Würfel der Zufälle setzt seine Zahl bei jedem Gebrauch neu, vermutlich von der Uhr des Rechners. <i>Was genau er dafür nimmt, ist nicht nachgelesen.</i> Womit der Würfel des Spiels zu Beginn einer Partie startet, ist ebenfalls nicht nachgelesen.</p></div><div class="abschnitt" id="i1251"><h3 id="a3"><span class="w-num">III</span> Was tatsächlich herauskommen kann</h3><p><b>Das Duell.</b> Jeder Wurf ist eine Aussicht gegen ein Talent. Ein Talent geht im Spiel von 0 bis 1.</p><table class="w-tafel"><thead><tr><th>Wurf</th><th>gelingt, wenn der Wurf …</th><th>was dann geschieht</th></tr></thead><tbody><tr><td>Schießen</td><td>unter Kampf mal 0,8 liegt</td><td>Treffer. Mit vollem Kampf gelingen also höchstens acht von zehn Schüssen</td></tr><tr><td>Ausweichen</td><td>unter Bei Nacht und Nebel liegt</td><td>der Schütze trifft trotzdem, aber schwächer</td></tr><tr><td>Schaden, ohne Ausweichen</td><td>eine Auswahl von 15 bis 44</td><td>so viele Punkte Gesundheit weg</td></tr><tr><td>Schaden, nach Ausweichen</td><td>eine Auswahl von 5 bis 19</td><td>so viele Punkte Gesundheit weg</td></tr><tr><td>Lästern</td><td>beide würfeln, Rhetorik plus Wurf gegen Rhetorik plus Wurf</td><td>wer höher liegt, verwirrt den anderen</td></tr></tbody></table><p>Wer Dartagnans Duft trägt, trifft anderthalbmal so oft, wer verwirrt ist, nur zwei Drittel so oft. Ein Gegner am Rechner betrügt in zwei von zehn Duellen und wählt in jeder Runde: Schießen in 49, Lästern in 35 und Ausweichen in 16 von 100 Fällen.</p><figure class="w-bild"><a href="bilder/duell.jpg"><img src="bilder/duell.jpg" alt="Im Nachbau: Das Duell bei Nacht, mit den Zeugen." loading="lazy"></a><figcaption>Im Nachbau: Das Duell bei Nacht, mit den Zeugen.</figcaption></figure><p><b>Das Würfelspiel „17“ im Wirtshaus.</b> Hier wird wirklich gewürfelt, mit drei Würfeln und mehr. Wer 18 oder mehr hat, verliert, ein Dreierpasch gewinnt sofort, und bei Gleichstand gewinnt die Bank. <b>Die Würfel sind nicht fair:</b> Welche Augen fallen, hängt an Eurem Talent Bei Nacht und Nebel.</p><table class="w-tafel"><thead><tr><th>Talent</th><th class=z>Eins</th><th class=z>Zwei</th><th class=z>Drei</th><th class=z>Vier</th><th class=z>Fünf</th><th class=z>Sechs</th><th class=z>im Mittel</th></tr></thead><tbody><tr><td>unter 0,2</td><td class=z>20,0 %</td><td class=z>17,9 %</td><td class=z>16,6 %</td><td class=z>16,7 %</td><td class=z>18,9 %</td><td class=z>10,0 %</td><td class=z>3,27</td></tr><tr><td>ab 0,4</td><td class=z>16,8 %</td><td class=z>16,7 %</td><td class=z>16,6 %</td><td class=z>16,8 %</td><td class=z>17,7 %</td><td class=z>15,6 %</td><td class=z>3,49</td></tr><tr><td>ab 0,8</td><td class=z>12,3 %</td><td class=z>17,6 %</td><td class=z>16,7 %</td><td class=z>15,5 %</td><td class=z>18,9 %</td><td class=z>18,9 %</td><td class=z>3,68</td></tr></tbody></table><p>Ein ungeschickter Spieler würfelt also nur bei jedem zehnten Wurf eine Sechs, ein geschickter fast bei jedem fünften. Dazu verschiebt das Talent Verhandeln jeden weiteren Würfel um eins: nach oben, solange die Summe klein ist, nach unten, wenn sie der 18 nahekommt.</p><p><b>Die Katastrophen.</b> Jede Runde legt das Spiel einen Wurf auf einen Haufen: zwischen 1 und 1,5. Liegt der Haufen über der Schwelle des Schwierigkeitsgrads, bricht etwas aus.</p><table class="w-tafel"><thead><tr><th>Schwierigkeitsgrad</th><th class=z>Sehr leicht</th><th class=z>Leicht</th><th class=z>Normal</th><th class=z>Schwer</th><th class=z>Sehr schwer</th></tr></thead><tbody><tr><td>Schwelle</td><td class=z>0</td><td class=z>2,5</td><td class=z>5</td><td class=z>7,5</td><td class=z>10</td></tr></tbody></table><p>Der Haufen wird erst geleert, wenn eine Katastrophe vorbei ist, nicht wenn sie ausbricht. Was es wird, wählt ein Wurf aus 16: Die erste Katastrophe einer Partie ist immer ein Wirbelsturm. Danach kommt dieselbe Art wie zuletzt nur in zwei von 16 Fällen, jede der beiden anderen in sieben. Die Pest trifft 0, 3 oder 6 Häuser, der Wirbelsturm nimmt jedem getroffenen Haus 5 bis 9 Punkte Zustand.</p><figure class="w-bild"><a href="bilder/hausbrand.jpg"><img src="bilder/hausbrand.jpg" alt="Im Nachbau: Ein Haus brennt." loading="lazy"></a><figcaption>Im Nachbau: Ein Haus brennt.</figcaption></figure><p><b>Der Einbruch.</b> Er gelingt, wenn der Wurf unter Kenntnis mal 0,01 weniger Einbruchschutz mal 0,0035 liegt. Kennt Euer Spion das Haus zu 60 Prozent und hat es 40 Punkte Schutz, gelingt der Einbruch in 46 von 100 Fällen. Der volle Schutz von 80 Punkten zieht 28 Prozentpunkte ab.</p><p><b>Die Krankheit.</b> Die kleinen Zufälle des Spielers ziehen je Runde bis zu drei Lose aus 69. Zwei davon sind eine Erkrankung. Gerechnet erkrankt der Spieler so in gut vier von hundert Runden, die Gegner am Rechner nie auf diesem Weg.</p></div><div class="abschnitt" id="i1252"><h3 id="a4"><span class="w-num">IV</span> Die Würfelfolge</h3><p>Jedes Ereignis nimmt sich die nächste Zahl des Würfels, in der Reihenfolge, in der das Spiel sie braucht. Welche Zahl ein Schuss bekommt, hängt also nicht an ihm selbst, sondern daran, wie oft vorher schon gewürfelt wurde.</p><p class="w-merk">Ein Wurf mehr irgendwo verschiebt jede Zahl danach.</p><p>Würfelt eine Regel einmal mehr, nimmt sie eine Zahl weg, und jedes spätere Ereignis bekommt die Zahl, die sonst sein Nachfolger bekommen hätte. Was danach geschieht, kann ganz anders ausgehen, obwohl sich an den Regeln selbst nichts geändert hat.</p><figure class="w-bild"><a href="wissen-bilder/wuerfelfolge.svg"><img src="wissen-bilder/wuerfelfolge.svg" alt="Eine echte Runde aus der Tafel unten, Startzahl 1400. Oben fällt sie, wie sie fällt. Unten würfelt vor dem Ausweichen eine Regel mehr: Der Gegner weicht nicht mehr aus, der Schuss richtet 32 statt 9 Punkte an, und das Würfelspiel endet mit 7 statt 9." loading="lazy"></a><figcaption>Eine echte Runde aus der Tafel unten, Startzahl 1400. Oben fällt sie, wie sie fällt. Unten würfelt vor dem Ausweichen eine Regel mehr: Der Gegner weicht nicht mehr aus, der Schuss richtet 32 statt 9 Punkte an, und das Würfelspiel endet mit 7 statt 9.</figcaption></figure></div><div class="abschnitt" id="i1253"><h3 id="a5"><span class="w-num">V</span> Zum Ausprobieren</h3><p>Die Tafel würfelt eine Runde mit sechs Ereignissen nach den Regeln des Originals. Mit den Reglern stellt Ihr die Talente ein, „Nächste Runde“ würfelt weiter, und „Einen Wurf mehr“ zeigt, was ein zusätzlicher Wurf verschiebt.</p><div class="w-wtafel" id="wtafel">
+<div class="wt-regler">
+<label>Kampf des Schützen <input type="range" min="0" max="1" step="0.05" value="0.6" data-t="kampf"><output></output></label>
+<label>Bei Nacht und Nebel des Gegners <input type="range" min="0" max="1" step="0.05" value="0.5" data-t="gnacht"><output></output></label>
+<label>Euer Bei Nacht und Nebel, für das Würfelspiel <input type="range" min="0" max="1" step="0.05" value="0.5" data-t="nacht"><output></output></label>
+<label>Kenntnis Eures Spions, Prozent <input type="range" min="0" max="100" step="5" value="60" data-t="kenntnis"><output></output></label>
+<label>Einbruchschutz des Ziels <input type="range" min="0" max="80" step="5" value="40" data-t="schutz"><output></output></label>
+<label>Schwierigkeitsgrad <input type="range" min="0" max="4" step="1" value="2" data-t="grad"><output></output></label>
+</div>
+<div class="wt-knoepfe"><span>Startzahl <b class="mono" data-w="saat"></b> · Runde <b class="mono" data-w="runde"></b></span>
+<button type="button" data-k="weiter">Nächste Runde</button><button type="button" data-k="neu">Neue Partie</button>
+<span>Einen Wurf mehr <select data-w="wo"><option value="-1">nirgends</option></select></span></div>
+<div class="wt-rahmen"><table class="w-tafel"><thead><tr><th>Was</th><th>Zahl vom Würfel</th><th>Regel des Originals</th><th>Ausgang</th></tr></thead><tbody data-w="zeilen"></tbody></table></div>
+<p class="wt-fuss">Gerechnet mit dem Würfel des Neubaus, Zahl für Zahl wie im Spiel, nach den Regeln des Originals. Wählt Ihr „Einen Wurf mehr“, würfelt an dieser Stelle eine zusätzliche Regel, und rot steht, was dadurch anders ausgeht als ohne. Die Reihenfolge der sechs Ereignisse ist für diese Tafel festgelegt, im Spiel fallen sie zu ihrer Zeit.</p>
+</div>
+<script>(function(){
+var M=(1n<<64n)-1n;
+function Wuerfel(saat){this.s=BigInt(saat)||0x9E3779B97F4A7C15n;}
+Wuerfel.prototype.roh=function(){var x=this.s;x^=x>>12n;x^=(x<<25n)&M;x^=x>>27n;this.s=x;return (x*0x2545F4914F6CDD1Dn)&M;};
+Wuerfel.prototype.zahl=function(a,b){return a+Number(this.roh()%BigInt(b-a));};
+Wuerfel.prototype.bruch=function(){return Number(this.roh()>>11n)/9007199254740992;};
+var AUGEN=[[0.2,0.3787,0.5444,0.711,0.8999,1],[0.19,0.3565,0.5222,0.6898,0.8666,1],[0.1678,0.3343,0.5,0.6676,0.8444,1],
+ [0.1456,0.311,0.4888,0.6442,0.8222,1],[0.1234,0.2998,0.4666,0.622,0.8111,1]];
+var ART=["","Pest","Brand","Wirbelsturm"];
+function katTafel(zuletzt,k){if(zuletzt<1||zuletzt>3)return 3;var oft=[0,[2,3],[1,3],[1,2]][zuletzt];
+ if(k<2)return zuletzt;return k<9?oft[0]:oft[1];}
+function k2(z){return z.toFixed(2).replace(".",",");}
+function spiele(saat,runden,t,extraVor){
+ var w=new Wuerfel(saat),kat={summe:0,laeuft:false,zuletzt:0},alle=[];
+ var schwelle=10-(4-t.grad)*2.5;
+ for(var r=1;r<=runden;r++){
+  var ev=[],extra=(r===runden)?extraVor:-1;
+  function vor(i){if(i===extra)ev.push({neu:1,zahl:k2(w.bruch())});}
+  vor(0);var z=w.bruch(),treffer=z<t.kampf*0.8;
+  ev.push({n:"Der Schuss im Duell",zahl:k2(z),regel:"trifft unter "+k2(t.kampf*0.8),aus:treffer?"Treffer":"daneben"});
+  vor(1);z=w.bruch();var weicht=t.gnacht>z;
+  ev.push({n:"Der Gegner weicht aus",zahl:k2(z),regel:"gelingt unter "+k2(t.gnacht),aus:weicht?"weicht aus":"steht fest"});
+  vor(2);if(treffer){var s=weicht?w.zahl(0,15)+5:w.zahl(0,30)+15;
+   ev.push({n:"Der Schaden",zahl:String(s),regel:weicht?"5 bis 19":"15 bis 44",aus:s+" Punkte"});}
+  else ev.push({n:"Der Schaden",zahl:"",regel:"nur bei Treffer",aus:"kein Wurf"});
+  vor(3);var st=Math.min(4,Math.floor(Math.floor(100*t.nacht)/20)),zs=[],au=[];
+  for(var k=0;k<3;k++){z=w.bruch();zs.push(k2(z));var a=6;for(var i=0;i<6;i++)if(Math.fround(z)<=Math.fround(AUGEN[st][i])){a=i+1;break;}au.push(a);}
+  var sum=au[0]+au[1]+au[2],pasch=au[0]===au[1]&&au[1]===au[2];
+  ev.push({n:"Würfelspiel, erster Wurf",zahl:zs.join(" "),regel:"Wurfstufe "+st,aus:au.join(" + ")+" = "+sum+(pasch?", Dreierpasch!":"")});
+  vor(4);z=w.bruch();var g=t.kenntnis*0.01-t.schutz*0.01*0.35;
+  ev.push({n:"Der Einbruch",zahl:k2(z),regel:"gelingt unter "+k2(Math.max(0,g)),aus:z<g?"gelingt":"scheitert"});
+  vor(5);
+  if(kat.laeuft){kat.laeuft=false;kat.summe=0;ev.push({n:"Katastrophe",zahl:"",regel:"die letzte ist vorbei",aus:"kein Wurf, Summe auf 0"});}
+  else{z=w.bruch();kat.summe+=z*0.5+1;
+   if(kat.summe<=schwelle)ev.push({n:"Katastrophe",zahl:k2(z),regel:"Summe "+k2(kat.summe)+" gegen "+k2(schwelle),aus:"keine"});
+   else{var c=w.zahl(0,16),art=katTafel(kat.zuletzt,c);kat.zuletzt=art;kat.laeuft=true;
+    ev.push({n:"Katastrophe",zahl:k2(z)+" und "+c,regel:"Summe "+k2(kat.summe)+" über "+k2(schwelle),aus:ART[art]+"!"});}}
+  alle.push(ev);}
+ return alle[alle.length-1];}
+
+var el=document.getElementById("wtafel");if(!el)return;
+var saat=1400,runde=1,t={};
+function q(s){return el.querySelector(s);}
+var namen=["den Schuss","das Ausweichen","den Schaden","das Würfelspiel","den Einbruch","die Katastrophe"];
+namen.forEach(function(n,i){var o=document.createElement("option");o.value=i;o.textContent="vor "+n;q('[data-w="wo"]').appendChild(o);});
+function lies(){el.querySelectorAll("input[data-t]").forEach(function(i){t[i.dataset.t]=+i.value;
+ i.nextElementSibling.textContent=i.step<1?String(i.value).replace(".",","):i.value;});}
+function zeige(){lies();q('[data-w="saat"]').textContent=saat;q('[data-w="runde"]').textContent=runde;
+ var wo=+q('[data-w="wo"]').value,ohne=spiele(saat,runde,t,-1),mit=wo<0?ohne:spiele(saat,runde,t,wo),h="",j=0;
+ mit.forEach(function(e){if(e.neu){h+='<tr class="wt-neu"><td>ein Wurf mehr</td><td class="mono">'+e.zahl+'</td><td colspan="2">für eine neue Regel</td></tr>';return;}
+  var alt=ohne[j++],anders=wo>=0&&alt.aus!==e.aus;
+  h+='<tr><td>'+e.n+'</td><td class="mono">'+e.zahl+'</td><td>'+e.regel+'</td><td'+(anders?' class="wt-anders"':'')+'>'+e.aus+(anders?' <span>(sonst '+alt.aus+')</span>':'')+'</td></tr>';});
+ q('[data-w="zeilen"]').innerHTML=h;}
+el.addEventListener("input",zeige);el.addEventListener("change",zeige);
+q('[data-k="weiter"]').onclick=function(){runde++;q('[data-w="wo"]').value=-1;zeige();};
+q('[data-k="neu"]').onclick=function(){saat=1+Math.floor(Math.random()*99999);runde=1;q('[data-w="wo"]').value=-1;zeige();};
+zeige();})();</script></div><div class="abschnitt" id="i1254"><h3 id="a6"><span class="w-num">VI</span> Der Würfel im Neubau</h3><p>Der Neubau rechnet mit einer <b>eigenen, neueren Rechenvorschrift</b>. Er bekommt darum andere Zahlen als das Original, würfelt aber nach denselben Regeln mit denselben Aussichten. Wo das Original eine Zahl durch 32.767 teilt, etwa beim Wetter, im Kampf und bei den Katastrophen, teilt der Neubau genau so, bis in die letzte Stelle, damit ein Wurf, der knapp an einer Grenze liegt, genauso ausgeht.</p><p>Der Stand der Würfel steht im Spielstand. Eine geladene Partie läuft deshalb genau so weiter, wie sie ohne Speichern weitergelaufen wäre. Nebensachen wie der Markt, das Wetter einer Jahreszeit und der Barde haben eigene Würfel, damit sie die Welt nicht verschieben. Was nur das Bild betrifft, etwa die Schritte der Leute auf der Straße, würfelt der Rechner jedes Spielers für sich.</p><p><b>Die Würfelfolge wird bewacht.</b> Gut 200 Proben in 26 Sammlungen halten fest, in welcher Reihenfolge der Neubau würfelt. Wer beim Aufräumen eine Regel umstellt und dabei unbemerkt einen Wurf mehr oder weniger macht, sieht es sofort, weil danach jede Zahl anders ist. Verschiebt sich die Folge mit Absicht, wird es vermerkt: Am 11. Dezember, als die Séance wie im Original viermal statt achtmal würfelte, und am 15. Dezember, als der Glaube der Stadt auch die Meister erreichte.</p></div></section>
+</div>
+</main><nav class="register"><a href="index.html">Übersicht</a><a href="lan.html">LAN-Wochenende</a><a href="bilder.html">Bilder</a><a href="auftraege.html">Aufträge</a><a href="entscheidungen.html">Entscheidungen</a><a href="baustellen.html">Baustellen</a><a href="verlauf.html">Verlauf</a><a href="einstieg.html">Was läuft &amp; Begriffe</a><a href="aufbau.html">Aufbau</a><a href="wissen.html" aria-current="page">Wissen</a></nav></div><script src="suche.js"></script><script>
+// Die Mindmap auf "Aufbau": am breiten Schirm alle Gebiete offen und mit Linien zur Mitte, schmal zugeklappt.
+(function(){
+  var mm=document.querySelector('.mm'); if(!mm) return;
+  var breit=window.matchMedia('(min-width:1100px)');
+  function zeichne(){
+    var s=mm.querySelector('.mm-linien'); if(!breit.matches){s.innerHTML='';return;}
+    var r=mm.getBoundingClientRect(), m=mm.querySelector('.mm-mitte').getBoundingClientRect();
+    var cx=m.left+m.width/2-r.left, cy=m.top+m.height/2-r.top, h='';
+    mm.querySelectorAll('.mm-ast>summary').forEach(function(su){
+      var b=su.getBoundingClientRect(), links=b.left<m.left;
+      var ex=(links?b.right:b.left)-r.left, ey=b.top+b.height/2-r.top, x0=links?m.left-r.left:m.right-r.left, mx=(ex+x0)/2;
+      h+='<path d="M'+x0+','+cy+' C'+mx+','+cy+' '+mx+','+ey+' '+ex+','+ey+'"/>';
+    });
+    s.innerHTML=h;
+  }
+  function setze(){ mm.querySelectorAll('details.mm-ast').forEach(function(d){d.open=breit.matches;}); zeichne(); }
+  setze();
+  if(breit.addEventListener) breit.addEventListener('change',setze);
+  window.addEventListener('resize',zeichne);
+  mm.addEventListener('toggle',zeichne,true);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(zeichne);
+})();
+// Gescrollt wird am PC nur im Inhalt unter dem festen Kopf, nicht in der Seite. Damit Pfeiltasten und
+// Bild-ab gleich wirken, bekommt der Inhalt beim Laden den Fokus, ohne sich dabei zu verschieben. Und
+// das Mausrad scrollt ihn, wo immer der Zeiger steht, auch über dem Holz, dem Kopf oder dem Register
+// (Nutzer, 11.12.2026). Ausgenommen ist nur die Trefferliste der Suche, die selbst scrollt.
+(function(){
+  var m=document.querySelector('.inhalt');
+  if(!m||!window.matchMedia('(min-width:761px)').matches) return;
+  m.focus({preventScroll:true});
+  window.addEventListener('wheel',function(ev){
+    if(!window.matchMedia('(min-width:761px)').matches) return;
+    if(ev.target.closest&&ev.target.closest('.inhalt,.fremd')) return;
+    var f=ev.deltaMode===1?40:ev.deltaMode===2?m.clientHeight:1;
+    m.scrollBy({top:ev.deltaY*f,left:0});
+    ev.preventDefault();
+  },{passive:false});
+})();
+(function(){
+  var f=document.getElementById('suche'); if(!f) return;
+  var hier=location.pathname.split('/').pop()||'index.html';
+  var wahl='.eintrag,.auftrag,.fenster>div,.kachel,.begriffe>div,.abschnitt,.bild';
+  var el=[].slice.call(document.querySelectorAll(wahl)), sek=[].slice.call(document.querySelectorAll('.inhalt>section'));
+  var t=document.getElementById('treffer'), fr=document.getElementById('fremd');
+  // Gesucht wird Wort fuer Wort, in beliebiger Folge; Umlaute und ß gelten wie ae/oe/ue/ss - die
+  // Seite schreibt "Schloß", gesucht wird "schloss". m merkt sich zu jedem Zeichen der geglaetteten
+  // Form seine Stelle im Original, fuer Ausschnitt und Hervorhebung.
+  function norm(s){var o='',m=[];for(var i=0;i<s.length;i++){var c=s[i].toLowerCase(),
+    r=c==='ä'?'ae':c==='ö'?'oe':c==='ü'?'ue':c==='ß'?'ss':c;for(var j=0;j<r.length;j++){o+=r[j];m.push(i);}}return {s:o,m:m};}
+  function passt(n,w){return w.every(function(x){return n.indexOf(x)>=0;});}
+  function wert(n,w){var p=0;w.forEach(function(x){var k=-1,c=0;if(n.indexOf(x)<120)p+=10;
+    while((k=n.indexOf(x,k+1))>=0&&c<20)c++;p+=c;});return p;}
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function ausschnitt(text,w){var N=norm(text),i=N.s.indexOf(w[0]),a=i<0?0:N.m[i];
+    var von=Math.max(0,a-70),bis=Math.min(text.length,a+150),marken=[];
+    w.forEach(function(x){var k=-1;while((k=N.s.indexOf(x,k+1))>=0){var s0=N.m[k],e0=N.m[k+x.length-1]+1;
+      if(s0>=von&&e0<=bis)marken.push([s0,e0]);}});
+    marken.sort(function(p,q){return p[0]-q[0];});
+    var h='',pos=von;marken.forEach(function(r){if(r[0]<pos)return;
+      h+=esc(text.slice(pos,r[0]))+'<mark>'+esc(text.slice(r[0],r[1]))+'</mark>';pos=r[1];});
+    return (von>0?'… ':'')+h+esc(text.slice(pos,bis))+(bis<text.length?' …':'');}
+  function zeig(){
+    var w=norm(f.value).s.split(/\s+/).filter(Boolean), q=w.length>0, n=0;
+    document.body.classList.toggle('suchmodus',q);
+    el.forEach(function(x){if(x._n===undefined)x._n=norm(x.textContent).s;
+      var ja=!q||passt(x._n,w); x.classList.toggle('such-aus',!ja);
+      if(q&&ja){n++; var d=x.closest('details'); if(d) d.open=true;}});
+    sek.forEach(function(s){ if(!q){s.classList.remove('such-aus');return;}
+      s.classList.toggle('such-aus',![].some.call(s.querySelectorAll(wahl),function(x){return !x.classList.contains('such-aus');}));});
+    var fremd=(q&&window.SUCHE)?window.SUCHE.filter(function(e){if(e.n===undefined)e.n=norm(e.x).s;
+      return e.p!==hier&&passt(e.n,w);}):[];
+    fremd.sort(function(a,b){return wert(b.n,w)-wert(a.n,w);});
+    t.textContent=q?(n+' hier, '+fremd.length+' auf anderen Seiten'):'';
+    if(!fremd.length){fr.hidden=true;fr.innerHTML='';return;}
+    var html='';
+    fremd.slice(0,40).forEach(function(e){
+      html+='<a href="'+e.p+'?q='+encodeURIComponent(f.value.trim())+'#'+e.i+'"><span class="fremd-seite">'
+        +esc(window.SEITEN[e.p])+'</span> '+ausschnitt(e.x,w)+'</a>';});
+    if(fremd.length>40) html+='<div class="fremd-seite">und '+(fremd.length-40)+' weitere</div>';
+    fr.innerHTML=html; fr.hidden=false;
+  }
+  f.addEventListener('input',zeig);
+  var q=new URLSearchParams(location.search).get('q');
+  if(q){f.value=q; zeig(); var z=location.hash&&document.getElementById(location.hash.slice(1)); if(z) setTimeout(function(){z.scrollIntoView({block:'center'});},50);}
+})();
+document.querySelectorAll('[data-filter]').forEach(function(gruppe){
+  var ziel=document.getElementById(gruppe.dataset.filter);
+  gruppe.querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click',function(){
+      gruppe.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+      ziel.querySelectorAll('[data-art]').forEach(function(z){
+        var w=b.dataset.wert, a=z.dataset.art.split(' ');
+        z.hidden = !(w==='*' ? a.indexOf('offen')>=0 : a.indexOf(w)>=0);
+      });
+    });
+  });
+  gruppe.querySelector('button').click();
+});
+(function(){
+  var b=document.getElementById('ohneoptik'), l=document.getElementById('auftragsliste'); if(!b||!l) return;
+  b.addEventListener('click',function(){
+    var an=b.getAttribute('aria-pressed')!=='true';
+    b.setAttribute('aria-pressed',an); l.classList.toggle('ohne-optik',an);
+  });
+})();
+(function(){
+  // Die Funde des LAN-Wochenendes: dieselben Eintraege, gruppiert nach Gebiet, Spieler oder Tag.
+  // Ein Fund mit zwei Spielern steht in der Spieleransicht bei beiden. Die Vergleichstafel derselben
+  // Ansicht steht darueber; ein Klick auf eine ihrer Zeilen laesst nur deren Gruppe stehen.
+  var liste=document.getElementById('lanfunde'); if(!liste) return;
+  var ordnung=JSON.parse(liste.dataset.ordnung);
+  var funde=[].slice.call(liste.querySelectorAll('.eintrag'));
+  var jetzt='gebiet';
+  function bau(nach, nur){
+    liste.innerHTML='';
+    ordnung[nach].forEach(function(g){
+      if(nur && g[0]!==nur) return;
+      var drin=funde.filter(function(f){return f.dataset[nach].split('|').indexOf(g[0])>=0;});
+      if(!drin.length) return;
+      var h=document.createElement('h3'); h.className='lan-gruppe'; h.textContent=g[1]+' · '+drin.length;
+      liste.appendChild(h);
+      drin.forEach(function(f){liste.appendChild(f.cloneNode(true));});
+    });
+  }
+  function tafel(nach){
+    document.querySelectorAll('.vergleich').forEach(function(v){
+      v.hidden=v.dataset.nach!==nach;
+      v.querySelectorAll('.vgl-z').forEach(function(z){z.setAttribute('aria-pressed','false');});
+    });
+  }
+  document.querySelectorAll('[data-gruppierung] button').forEach(function(b){
+    b.addEventListener('click',function(){
+      b.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+      jetzt=b.dataset.wert; tafel(jetzt); bau(jetzt);
+    });
+  });
+  document.querySelectorAll('.vgl-z').forEach(function(z){
+    z.addEventListener('click',function(){
+      var an=z.getAttribute('aria-pressed')!=='true';
+      z.parentNode.querySelectorAll('.vgl-z').forEach(function(x){x.setAttribute('aria-pressed','false');});
+      z.setAttribute('aria-pressed',an);
+      bau(jetzt, an?z.dataset.wert:null);
+    });
+  });
+})();
+</script></body></html>
